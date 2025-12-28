@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyas Hospital | Premium Healthcare in Mathura</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a2463;
+            --secondary: #1e88e5;
+            --accent: #ff5252;
+            --success: #4CAF50;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient: linear-gradient(135deg, #0a2463 0%, #1e88e5 100%);
+            --gradient-accent: linear-gradient(135deg, #ff5252 0%, #ff8a80 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: #444;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(26, 115, 232, 0.4);
+        }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 82, 82, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 82, 82, 0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: var(--accent);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 10px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon:before {
+            content: 'VH';
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: var(--primary);
+            background: linear-gradient(45deg, #0a2463, #1e88e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .emergency-contact {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(255, 82, 82, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 20px rgba(255, 82, 82, 0.3); }
+            50% { box-shadow: 0 8px 25px rgba(255, 82, 82, 0.5); }
+            100% { box-shadow: 0 8px 20px rgba(255, 82, 82, 0.3); }
+        }
+
+        .emergency-contact i {
+            font-size: 24px;
+        }
+
+        .emergency-contact .phone {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 180px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            top: -150px;
+            right: -150px;
+        }
+
+        .hero:after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 60px;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hospital-logo-large {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-hover);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hospital-logo-large .logo-big {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 72px;
+            letter-spacing: 4px;
+            color: white;
+            text-align: center;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .hospital-logo-large .logo-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hospital-logo-large .logo-year {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            margin-top: 20px;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--secondary);
+            z-index: 2;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-image {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .service-link:hover {
+            color: var(--accent);
+            gap: 12px;
+        }
+
+        /* Doctor Section */
+        .doctor-section {
+            background: var(--light);
+        }
+
+        .doctor-profile {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .doctor-image {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doctor-logo {
+            width: 100%;
+            height: 350px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .doctor-logo .logo-text-main {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 64px;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .doctor-logo .logo-text-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: 3px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .doctor-logo .logo-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            margin-top: 20px;
+        }
+
+        .doctor-badge {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .doctor-info h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .doctor-title {
+            color: var(--secondary);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .doctor-desc {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .doctor-qualifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .qualification {
+            background: var(--light);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .contact-section .section-title h2 {
+            color: white;
+        }
+
+        .contact-section .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+        }
+
+        .contact-details a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: #ffdddd;
+        }
+
+        .appointment-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .appointment-form h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: var(--success);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .success-message h4 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer Logo Section */
+        .footer-logo-section {
+            background: var(--dark);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .footer-logo-large {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.1), rgba(10, 36, 99, 0.2));
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+        }
+
+        .footer-logo-large .logo-main {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 64px;
+            letter-spacing: 4px;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .footer-logo-large .logo-secondary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-large .logo-tag {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+        }
+
+        .footer-logo-text {
+            margin-top: 30px;
+            color: white;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo .logo-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+        }
+
+        .footer-logo h3 {
+            font-size: 24px;
+            color: white;
+        }
+
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-heading {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-heading:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+
+        .footer-contact i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 15px;
+        }
+
+        /* Email Preview Modal */
+        .email-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .email-modal.active {
+            display: flex;
+        }
+
+        .email-content {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .email-header {
+            background: var(--gradient);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .email-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 48px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .email-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .email-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        .email-body {
+            padding: 40px;
+            color: #333;
+        }
+
+        .email-body h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .email-body p {
+            margin-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .email-details {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .email-details p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .email-details strong {
+            color: var(--primary);
+            min-width: 150px;
+        }
+
+        .email-footer {
+            background: #f5f5f5;
+            padding: 30px 40px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .email-footer p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .close-email-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .hero-text h1 {
+                font-size: 48px;
+            }
+            
+            .doctor-profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .doctor-logo {
+                height: 300px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .hospital-logo-large .logo-big {
+                font-size: 56px;
+            }
+            
+            .hospital-logo-large .logo-sub {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-image {
+                order: -1;
+            }
+            
+            .hospital-logo-large {
+                height: 300px;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 100px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                padding: 30px;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+                transition: left 0.4s ease;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .contact-header {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 36px;
+            }
+            
+            .hero-text h1 {
+                font-size: 36px;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .doctor-info h2 {
+                font-size: 32px;
+            }
+            
+            .emergency-contact {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .doctor-profile {
+                padding: 30px 20px;
+            }
+            
+            .doctor-logo {
+                height: 250px;
+            }
+            
+            .doctor-logo .logo-text-main {
+                font-size: 48px;
+            }
+            
+            .doctor-logo .logo-text-sub {
+                font-size: 22px;
+            }
+            
+            .hospital-logo-large .logo-big {
+                font-size: 42px;
+            }
+            
+            .hospital-logo-large .logo-sub {
+                font-size: 22px;
+            }
+            
+            .footer-logo-large {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .footer-logo-large .logo-main {
+                font-size: 48px;
+            }
+            
+            .footer-logo-large .logo-secondary {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .appointment-form {
+                padding: 30px 20px;
+            }
+            
+            .doctor-logo {
+                height: 200px;
+            }
+            
+            .hospital-logo-large {
+                height: 250px;
+            }
+            
+            .hospital-logo-large .logo-big {
+                font-size: 32px;
+            }
+            
+            .footer-logo-large {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .footer-logo-large .logo-main {
+                font-size: 36px;
+            }
+            
+            .email-content {
+                max-height: 95vh;
+            }
+            
+            .email-header {
+                padding: 30px 20px;
+            }
+            
+            .email-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>Vyas Hospital</h1>
+                    <p>Excellence in Healthcare</p>
+                </div>
+            </div>
+            
+            <div class="contact-header">
+                <div class="emergency-contact">
+                    <i class="fas fa-ambulance"></i>
+                    <div>
+                        <div class="phone">Emergency: 9359823433</div>
+                        <div style="font-size: 14px;">24/7 Emergency Service</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctor">Our Doctor</a></li>
+                <li><a href="#features">Why Choose Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#appointment" class="btn btn-accent" style="padding: 12px 25px;">Appointment</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Advanced Healthcare With Compassion</h1>
+                    <p>At Vyas Hospital, we combine cutting-edge medical technology with compassionate care to provide the best treatment for our patients in Mathura and surrounding areas.</p>
+                    <div class="hero-btns">
+                        <a href="#appointment" class="btn btn-primary">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </a>
+                        <a href="#contact" class="btn btn-accent">
+                            <i class="fas fa-phone-alt"></i> Emergency Call
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hospital-logo-large">
+                        <div class="logo-big">VYAS</div>
+                        <div class="logo-sub">HOSPITAL</div>
+                        <div class="logo-year">SINCE 1995</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Vyas Hospital</h2>
+                <p>We are committed to providing exceptional medical care with state-of-the-art facilities</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Expert Doctors</h3>
+                    <p>Our team of highly qualified and experienced doctors provide personalized care for each patient.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Advanced Technology</h3>
+                    <p>Equipped with latest medical technology for accurate diagnosis and effective treatment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Emergency</h3>
+                    <p>Round-the-clock emergency services with ambulance facility for critical situations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Patient Care</h3>
+                    <p>Compassionate care and support for patients and their families throughout treatment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Medical Services</h2>
+                <p>Comprehensive healthcare services for all your medical needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Cardiology</h3>
+                        <p>Complete cardiac care with advanced diagnostic facilities and treatment for heart diseases.</p>
+                        <a href="#appointment" class="service-link">Book Consultation <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Pediatrics</h3>
+                        <p>Specialized care for children from newborns to adolescents with child-friendly environment.</p>
+                        <a href="#appointment" class="service-link">Book Consultation <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Orthopedics</h3>
+                        <p>Treatment for bone, joint, and muscle problems with surgical and non-surgical approaches.</p>
+                        <a href="#appointment" class="service-link">Book Consultation <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section class="doctor-section" id="doctor">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Medical Director</h2>
+                <p>Leading our medical team with expertise and compassion</p>
+            </div>
+            <div class="doctor-profile">
+                <div class="doctor-image">
+                    <div class="doctor-logo">
+                        <div class="logo-text-main">VYAS</div>
+                        <div class="logo-text-sub">HOSPITAL</div>
+                        <div class="logo-tagline">Premium Healthcare</div>
+                    </div>
+                    <div class="doctor-badge">25+ Years Experience</div>
+                </div>
+                <div class="doctor-info">
+                    <h2>Dr. Deendayal Sharma</h2>
+                    <div class="doctor-title">Senior Consultant & Chief Medical Officer</div>
+                    <p class="doctor-desc">A renowned medical practitioner with over 25 years of experience, Dr. Deendayal Sharma has been instrumental in establishing Vyas Hospital as a trusted healthcare institution in Mathura. His expertise spans across internal medicine, with special interest in chronic disease management and preventive healthcare.</p>
+                    
+                    <div class="doctor-qualifications">
+                        <div class="qualification">MBBS, MD</div>
+                        <div class="qualification">Fellow in Internal Medicine</div>
+                        <div class="qualification">Cardiology Specialist</div>
+                        <div class="qualification">Medical Director</div>
+                    </div>
+                    
+                    <p>Under Dr. Sharma's leadership, Vyas Hospital has consistently maintained the highest standards of medical care, combining advanced technology with compassionate patient approach.</p>
+                    
+                    <a href="#appointment" class="btn btn-primary" style="margin-top: 30px;">
+                        <i class="fas fa-calendar-alt"></i> Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Logo Section -->
+    <section class="footer-logo-section">
+        <div class="container">
+            <div class="footer-logo-large">
+                <div class="logo-main">VYAS</div>
+                <div class="logo-secondary">HOSPITAL</div>
+                <div class="logo-tag">EXCELLENCE IN HEALTHCARE</div>
+            </div>
+            <div class="footer-logo-text">SERVING MATHURA SINCE 1995</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Vyas Hospital</h2>
+                <p>Get in touch with us for appointments, emergencies, or inquiries</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone Numbers</h4>
+                            <p><a href="tel:9359823433">9359823433</a></p>
+                            <p><a href="tel:8218900812">8218900812</a></p>
+                            <p>Emergency: 24/7 Available</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Address</h4>
+                            <p><a href="mailto:rajavyasshat@gmail.com">rajavyasshat@gmail.com</a></p>
+                            <p>For appointments and general inquiries</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Hospital Address</h4>
+                            <p>P96Q+8G2 Vyas Hospital, Mathura, Nandagan, Uttar Pradesh 281405</p>
+                            <p>Near Main Market, easily accessible location</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="appointment-form" id="appointment">
+                    <h3>Book an Appointment</h3>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <input type="text" id="patientName" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="patientPhone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="patientEmail" placeholder="Email Address">
+                        </div>
+                        <div class="form-group">
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="general">General Medicine</option>
+                                <option value="dr_sharma">Consult Dr. Deendayal Sharma</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="patientMessage" placeholder="Additional Message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Submit Appointment Request
+                        </button>
+                        
+                        <!-- Success Message -->
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Appointment Request Submitted!</h4>
+                            <p>Thank you <span id="userName"></span>! Your appointment request has been received.</p>
+                            <p>We will contact you shortly at <span id="userPhone"></span> to confirm your appointment.</p>
+                            <p>For immediate assistance, call: 9359823433</p>
+                        </div>
+                        
+                        <p style="text-align: center; margin-top: 20px; color: #666;">Or call directly: 9359823433 / 8218900812</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-icon"></div>
+                        <h3>Vyas Hospital</h3>
+                    </div>
+                    <p>Providing exceptional healthcare services in Mathura since 1995. Our commitment is to deliver compassionate, patient-centered care using advanced medical technology.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="mailto:rajavyasshat@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Our Services</a></li>
+                        <li><a href="#doctor"><i class="fas fa-chevron-right"></i> Our Doctor</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Why Choose Us</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> 9359823433</p>
+                    <p><i class="fas fa-mobile-alt"></i> 8218900812</p>
+                    <p><i class="fas fa-envelope"></i> rajavyasshat@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> P96Q+8G2 Vyas Hospital, Mathura, Nandagan, Uttar Pradesh 281405</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 8AM-8PM, Sun: 10AM-4PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Vyas Hospital. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for your health</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Email Preview Modal -->
+    <div class="email-modal" id="emailModal">
+        <button class="close-email-btn" id="closeEmailBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="email-content">
+            <div class="email-header">
+                <div class="email-logo">VYAS HOSPITAL</div>
+                <div class="email-subtitle">Premium Healthcare Services</div>
+                <div class="email-tagline">Mathura, Uttar Pradesh | Since 1995</div>
+            </div>
+            
+            <div class="email-body">
+                <h2>New Appointment Request</h2>
+                <p>Dear <strong>Vyas Hospital Team</strong>,</p>
+                <p>A new appointment request has been submitted through the hospital website. Below are the details:</p>
+                
+                <div class="email-details" id="emailDetails">
+                    <!-- Email details will be inserted here by JavaScript -->
+                </div>
+                
+                <p><strong>Hospital Information:</strong></p>
+                <p>Vyas Hospital<br>
+                P96Q+8G2 Vyas Hospital, Mathura, Nandagan, Uttar Pradesh 281405<br>
+                Phone: 9359823433, 8218900812<br>
+                Email: rajavyasshat@gmail.com</p>
+                
+                <p>Please contact the patient at your earliest convenience to confirm the appointment.</p>
+                
+                <p>Best regards,<br>
+                <strong>Vyas Hospital Website System</strong></p>
+            </div>
+            
+            <div class="email-footer">
+                <p>This is an automated email from Vyas Hospital website.</p>
+                <p>© 2023 Vyas Hospital. All rights reserved.</p>
+                <p>For emergency, call: 9359823433 (24/7)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Form submission with email functionality
+        const appointmentForm = document.getElementById('appointmentForm');
+        const successMessage = document.getElementById('successMessage');
+        const emailModal = document.getElementById('emailModal');
+        const closeEmailBtn = document.getElementById('closeEmailBtn');
+        const emailDetails = document.getElementById('emailDetails');
+        
+        appointmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const patientName = document.getElementById('patientName').value;
+            const patientPhone = document.getElementById('patientPhone').value;
+            const patientEmail = document.getElementById('patientEmail').value || 'Not provided';
+            const department = document.getElementById('department').value;
+            const appointmentDate = document.getElementById('appointmentDate').value;
+            const patientMessage = document.getElementById('patientMessage').value || 'No additional message';
+            
+            // Validate phone number
+            if (!/^\d{10}$/.test(patientPhone.replace(/\D/g, ''))) {
+                alert('Please enter a valid 10-digit phone number');
+                return;
+            }
+            
+            // Update success message with user details
+            document.getElementById('userName').textContent = patientName;
+            document.getElementById('userPhone').textContent = patientPhone;
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Update email modal with details
+            emailDetails.innerHTML = `
+                <p><strong>Patient Name:</strong> <span>${patientName}</span></p>
+                <p><strong>Phone Number:</strong> <span>${patientPhone}</span></p>
+                <p><strong>Email Address:</strong> <span>${patientEmail}</span></p>
+                <p><strong>Department:</strong> <span>${department}</span></p>
+                <p><strong>Preferred Date:</strong> <span>${appointmentDate}</span></p>
+                <p><strong>Additional Message:</strong> <span>${patientMessage}</span></p>
+                <p><strong>Submission Time:</strong> <span>${new Date().toLocaleString()}</span></p>
+            `;
+            
+            // Show email modal after 1 second
+            setTimeout(() => {
+                emailModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }, 1000);
+            
+            // Prepare email content
+            const emailSubject = `New Appointment Request - ${patientName}`;
+            const emailBody = `
+VYAS HOSPITAL - NEW APPOINTMENT REQUEST
+========================================
+
+Patient Details:
+----------------
+Name: ${patientName}
+Phone: ${patientPhone}
+Email: ${patientEmail}
+Department: ${department}
+Preferred Date: ${appointmentDate}
+Additional Message: ${patientMessage}
+
+Submission Time: ${new Date().toLocaleString()}
+
+Hospital Information:
+---------------------
+Vyas Hospital
+P96Q+8G2 Vyas Hospital, Mathura, Nandagan, Uttar Pradesh 281405
+Phone: 9359823433, 8218900812
+Email: rajavyasshat@gmail.com
+Website: Vyas Hospital Mathura
+
+Please contact the patient to confirm the appointment at your earliest convenience.
+
+---
+This is an automated email from Vyas Hospital website.
+For emergency, call: 9359823433 (24/7)
+            `;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:rajavyasshat@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Open email client in new tab after showing modal for 3 seconds
+            setTimeout(() => {
+                window.open(mailtoLink, '_blank');
+            }, 3000);
+            
+            // Reset form after 8 seconds
+            setTimeout(() => {
+                appointmentForm.reset();
+                successMessage.style.display = 'none';
+                
+                // Reset date to tomorrow
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const tomorrowFormatted = tomorrow.toISOString().split('T')[0];
+                document.getElementById('appointmentDate').value = tomorrowFormatted;
+            }, 8000);
+            
+            // Log to console for debugging
+            console.log('Appointment Details:', {
+                patientName,
+                patientPhone,
+                patientEmail,
+                department,
+                appointmentDate,
+                patientMessage
+            });
+        });
+        
+        // Close email modal
+        closeEmailBtn.addEventListener('click', () => {
+            emailModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        emailModal.addEventListener('click', (e) => {
+            if (e.target === emailModal) {
+                emailModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Set minimum date for appointment to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').min = today;
+        
+        // Auto-fill tomorrow's date as default
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const tomorrowFormatted = tomorrow.toISOString().split('T')[0];
+        document.getElementById('appointmentDate').value = tomorrowFormatted;
+        
+        // Emergency button pulse animation
+        const emergencyBtn = document.querySelector('.btn-accent');
+        if (emergencyBtn) {
+            setInterval(() => {
+                emergencyBtn.style.transform = emergencyBtn.style.transform === 'translateY(-5px)' 
+                    ? 'translateY(0)' 
+                    : 'translateY(-5px)';
+            }, 2000);
+        }
+        
+        // Phone number validation
+        document.getElementById('patientPhone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+    </script>
+</body>
+</html>
